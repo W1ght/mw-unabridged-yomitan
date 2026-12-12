@@ -1,0 +1,15 @@
+{
+  "title": "Merriam-Webster Unabridged (2024)",
+  "revision": "2026.12.12",
+  "format": 3,
+  "author": "Merriam-Webster; MDX: MWU Online 2024.07; Yomitan conversion: W1ght",
+  "description": "Merriam-Webster's Unabridged Dictionary (online edition, crawled 2024.07). One entry per homograph with senses, verbal illustrations and quotations; origin and related words fold into collapsible sections.",
+  "attribution": "Merriam-Webster's Unabridged Dictionary (Merriam-Webster, Inc.); MDX source: MWU Online 2024.07 (huggingface.co/buckets/Birudo/yomitan-dict-source-data).",
+  "url": "https://github.com/W1ght/mw-unabridged-yomitan",
+  "sequenced": false,
+  "isUpdatable": true,
+  "indexUrl": "https://raw.githubusercontent.com/W1ght/mw-unabridged-yomitan/main/index.json",
+  "downloadUrl": "https://github.com/W1ght/mw-unabridged-yomitan/releases/latest/download/mw-unabridged-yomitan.zip",
+  "sourceLanguage": "en",
+  "targetLanguage": "en"
+}

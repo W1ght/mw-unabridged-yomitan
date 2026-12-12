@@ -1,0 +1,98 @@
+/* Merriam-Webster Unabridged (2024) — Yomitan styles.
+ *
+ * Look follows unabridged.merriam-webster.com: bold headword, teal part of speech and sense
+ * numbers, bold colons before each definition, verbal illustrations in <angle brackets> with
+ * the headword in italics, small-caps synonym cross references, dim quotation authors.
+ *
+ * Theme contract (same as LDOCE5++ for Yomitan):
+ *  - Yomitan scopes this file under [data-dictionary="…"], so :root / [data-theme] selectors never
+ *    match. Colours are derived from the inherited --text-color, which follows light / dark.
+ *  - Static fallbacks (outside @supports) each measure >= 3:1 on both #ffffff and #1e1e1e.
+ *  - No fixed backgrounds: tints are the text colour at low alpha.
+ */
+[data-sc-class="mw"] {
+  --mw-teal: #1a8a8a;
+  --mw-blue: #3d7fc0;
+  --mw-dim: #8a8a8a;
+  --mw-line: rgba(128, 128, 128, .35);
+  --mw-tint: rgba(128, 128, 128, .08);
+  display: block;
+  line-height: 1.5;
+  color: var(--text-color, inherit);
+}
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  [data-sc-class="mw"] {
+    --mw-teal: color-mix(in srgb, #1a8a8a 72%, var(--text-color, currentColor));
+    --mw-blue: color-mix(in srgb, #3d7fc0 72%, var(--text-color, currentColor));
+    --mw-dim: color-mix(in srgb, var(--text-color, currentColor) 62%, transparent);
+    --mw-line: color-mix(in srgb, var(--text-color, currentColor) 22%, transparent);
+    --mw-tint: color-mix(in srgb, var(--text-color, currentColor) 6%, transparent);
+  }
+}
+
+/* headword block */
+[data-sc-class~="mw-entry-header"] { margin-bottom: .1em; }
+[data-sc-class~="mw-hword"] { display: inline; margin-right: .35em; }
+[data-sc-class~="mw-hword"] sup, [data-sc-class~="mw-hword"] [data-sc-class] { color: var(--mw-teal); }
+[data-sc-class~="mw-fl"] { color: var(--mw-teal); font-style: italic; margin-right: .35em; }
+[data-sc-class~="mw-prs"], [data-sc-class~="mw-pr"] { color: var(--mw-dim); }
+[data-sc-class~="mw-prs"]::before { content: "\\"; margin-right: .15em; }
+[data-sc-class~="mw-prs"]::after { content: "\\"; margin-left: .15em; }
+[data-sc-class~="mw-headword-row"] { margin-bottom: .25em; }
+[data-sc-class~="mw-if"], [data-sc-class~="mw-va"], [data-sc-class~="mw-wva"] { font-weight: 600; }
+[data-sc-class~="mw-il"], [data-sc-class~="mw-vl"], [data-sc-class~="mw-wvl"], [data-sc-class~="mw-spl"] {
+  color: var(--mw-dim); font-style: italic;
+}
+[data-sc-class~="mw-entry-status"], [data-sc-class~="mw-entry-attr"] { color: var(--mw-dim); font-size: .9em; }
+
+/* senses */
+[data-sc-class~="mw-vg"] { margin: .2em 0 .3em; }
+[data-sc-class~="mw-vg"] + [data-sc-class~="mw-vg"] { margin-top: .5em; }
+[data-sc-class~="mw-vd"] { color: var(--mw-teal); font-style: italic; margin: .3em 0 .1em; }
+[data-sc-class~="mw-sb"] { margin: .2em 0; }
+[data-sc-class~="mw-sense"] { margin: .1em 0; padding-left: 1.2em; text-indent: -1.2em; }
+[data-sc-class~="mw-sense"] > * { text-indent: 0; }
+[data-sc-class~="mw-sense"] + [data-sc-class~="mw-sense"] { margin-left: 1.1em; }
+[data-sc-class~="mw-sn"] { margin-right: .3em; color: var(--mw-teal); }
+[data-sc-class~="mw-num"], [data-sc-class~="mw-letter"], [data-sc-class~="mw-sub-num"] { color: var(--mw-teal); }
+[data-sc-class~="mw-mw_t_bc"] { margin-right: .15em; }
+[data-sc-class~="mw-sl"], [data-sc-class~="mw-lb"], [data-sc-class~="mw-sls"], [data-sc-class~="mw-wsls"],
+[data-sc-class~="mw-sd"], [data-sc-class~="mw-lbs"] { color: var(--mw-dim); font-style: italic; }
+[data-sc-class~="mw-sdsense"] { display: block; padding-left: 1.1em; }
+
+/* verbal illustrations and quotations */
+[data-sc-class~="mw-ex-sent"] { display: block; margin: .1em 0 .1em 1.1em; color: var(--mw-blue); }
+[data-sc-class~="mw-ex-sent"] [data-sc-class~="mw-ex-sent"] { display: inline; margin: 0; }
+[data-sc-class~="mw-mw_t_wi"], [data-sc-class~="mw-mw_t_qword"] { font-style: italic; font-weight: 600; }
+[data-sc-class~="mw-aq"], [data-sc-class~="mw-auth"], [data-sc-class~="mw-source"], [data-sc-class~="mw-aqdate"] {
+  color: var(--mw-dim); font-size: .92em;
+}
+[data-sc-class~="mw-mw_t_it"] { font-style: italic; }
+
+/* cross references */
+[data-sc-class~="mw-mw_t_sx"], [data-sc-class~="mw-mw_t_dxt"], [data-sc-class~="mw-mw_t_mat"],
+[data-sc-class~="mw-mw_t_sc"], [data-sc-class~="mw-mw_t_d_link"], [data-sc-class~="mw-cxt"], [data-sc-class~="mw-sr"] {
+  font-variant: small-caps; color: var(--mw-teal);
+}
+[data-sc-class~="mw-mw_t_et_link"] { color: var(--mw-teal); }
+[data-sc-class~="mw-cxl"] { color: var(--mw-dim); font-style: italic; margin-right: .25em; }
+[data-sc-class~="mw-cxl-ref"] { margin: .2em 0; }
+
+/* notes, run-ons, defined run-ons */
+[data-sc-class~="mw-snote"], [data-sc-class~="mw-un"], [data-sc-class~="mw-utxt"] { display: block; margin: .25em 0 .25em 1.1em; }
+[data-sc-class~="mw-note-txt"] { color: var(--mw-teal); font-weight: 600; margin-right: .25em; }
+[data-sc-class~="mw-uro"], [data-sc-class~="mw-dro"] { margin-top: .45em; padding-top: .35em; border-top: 1px dashed var(--mw-line); }
+[data-sc-class~="mw-ure"], [data-sc-class~="mw-drp"] { font-weight: 600; margin-right: .3em; }
+[data-sc-class="mw"] > [data-sc-class~="mw-drp"] { display: block; font-size: 1.15em; margin-bottom: .2em; }
+[data-sc-class~="mw-ca"], [data-sc-class~="mw-syn"] { margin: .3em 0; }
+[data-sc-class~="mw-intro"] { color: var(--mw-dim); font-style: italic; }
+
+/* origin / related-to folds */
+[data-sc-class~="mw-acc"] {
+  margin: .5em 0 .2em; padding: .2em .6em; border-left: 3px solid var(--mw-teal); background: var(--mw-tint);
+}
+[data-sc-class~="mw-acc-title"] { color: var(--mw-teal); font-weight: 600; font-size: .9em; cursor: pointer; }
+[data-sc-class~="mw-et"] { display: inline; }
+
+/* run-on phrase terms: link back to the headword they belong to */
+[data-sc-class~="mw-back"] { margin-top: .4em; color: var(--mw-dim); font-size: .9em; }
